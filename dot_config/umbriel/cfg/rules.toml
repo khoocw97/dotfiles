@@ -98,7 +98,7 @@ default_position = { x = 15, y = 15, anchor = "bottom_right" }
 
 # ferdium - All in One Chat
 [[window_rule]]
-match.app_id = "^ferdium$"
+match.title = "^Ferdium"
 default_workspace = 3
 default_focused = false
 default_maximize = true
