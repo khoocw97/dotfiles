@@ -31,17 +31,16 @@ reset:
 	@$(MAKE) --no-print-directory apply-theme THEME=tokyonight
 
 msi:
-	@for s in msige602pl-fix-audio obs-studio ferdium sunshine; do \
+	@for s in msige602pl-fix-audio obs-studio ferdium; do \
 	    install -D -m 644 "$(SOURCE)/dot_config/systemd/user/$$s.service" "$(HOME)/.config/systemd/user/$$s.service" || exit 1; \
 	done
 	@systemctl --user daemon-reload
-	@systemctl --user enable --now msige602pl-fix-audio.service obs-studio.service ferdium.service sunshine.service
+	@systemctl --user enable --now msige602pl-fix-audio.service obs-studio.service ferdium.service app-dev.lizardbyte.app.Sunshine.service
 	@echo Done
 
 sunshine:
-	@install -D -m 644 "$(SOURCE)/dot_config/systemd/user/sunshine.service" "$(HOME)/.config/systemd/user/sunshine.service"
 	@systemctl --user daemon-reload
-	@systemctl --user enable --now sunshine.service
+	@systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
 	@echo Done
 
 firefox:
