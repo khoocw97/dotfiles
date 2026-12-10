@@ -40,6 +40,14 @@ sunshine:
     @systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
     @echo Done
 
+# install and enable Sound Blaster Z speaker service
+[group('command')]
+soundblasterz:
+    @install -D -m 644 "{{SOURCE}}/dot_config/systemd/user/soundblasterz.service" "$HOME/.config/systemd/user/soundblasterz.service"
+    @systemctl --user daemon-reload
+    @systemctl --user enable --now soundblasterz.service
+    @echo Done
+
 # install firefox - no rounded
 [group('command')]
 firefox:

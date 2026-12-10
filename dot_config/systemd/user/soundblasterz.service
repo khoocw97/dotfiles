@@ -1,0 +1,12 @@
+[Unit]
+Description=Sound Blaster Z speaker setup
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=%h/.local/bin/sbz-speaker
+
+[Install]
+WantedBy=graphical-session.target

@@ -9,7 +9,7 @@ CONFIG := $(HOME)/.config/chezmoi/chezmoi.toml
 SOURCE := $(HOME)/Project/dotfiles
 REPO   := https://github.com/khoocw97/dotfiles.git
 
-.PHONY: help install reset msi sunshine firefox printer ibus fcitx5 \
+.PHONY: help install reset msi sunshine soundblasterz firefox printer ibus fcitx5 \
         tokyonight gruvbox-dark gruvbox-light apply-theme write-im
 
 help:
@@ -18,6 +18,7 @@ help:
 	@echo "make tokyonight | gruvbox-dark | gruvbox-light"
 	@echo "make msi             install MSI services"
 	@echo "make sunshine        sunshine autostart on boot"
+	@echo "make soundblasterz   install and enable Sound Blaster Z speaker service"
 	@echo "make firefox         install firefox - no rounded"
 	@echo "make printer         copy cups backup from dotfiles into ~/cups-backup"
 	@echo "make fcitx5 | ibus   setup input-method environment variables"
@@ -41,6 +42,12 @@ msi:
 sunshine:
 	@systemctl --user daemon-reload
 	@systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
+	@echo Done
+
+soundblasterz:
+	@install -D -m 644 "$(SOURCE)/dot_config/systemd/user/soundblasterz.service" "$(HOME)/.config/systemd/user/soundblasterz.service"
+	@systemctl --user daemon-reload
+	@systemctl --user enable --now soundblasterz.service
 	@echo Done
 
 firefox:
