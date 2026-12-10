@@ -12,7 +12,7 @@ backdrop = "#f3eac7FF"
 
 [colors.border]
 focused = "#b47109FF"
-unfocused = "#f9f5d700"
+unfocused = "#f9f5d7FF"
 outer = "#f9f5d7FF"
 
 [colors.overview]

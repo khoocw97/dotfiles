@@ -640,11 +640,11 @@ Noctalia 顶栏的 `surface` 必须跟随 Kitty 的 `background`，而不是上�
 
 ### Umbriel Unfocused
 
-两个 Gruvbox 主题使用透明 unfocused：
+两个 Gruvbox 主题使用不透明 unfocused，与 Niri 的 inactive 边框一致：
 
 ```text
-gruvbox-dark  #1d202100
-gruvbox-light #f9f5d700
+gruvbox-dark  #1d2021FF
+gruvbox-light #f9f5d7FF
 ```
 
 ### OS Background
