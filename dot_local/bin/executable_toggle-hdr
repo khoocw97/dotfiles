@@ -1,0 +1,12 @@
+#!/bin/bash
+CONFIG="$HOME/.config/umbriel/cfg/outputs.toml"
+
+if grep -qE '^hdr = "on"' "$CONFIG"; then
+    sed -i -E 's/^hdr = "on"/hdr = "off"/; s/^(sdr_white = .*)$/# \1/' "$CONFIG"
+    notify-send --app-name="HDR" "HDR 关闭" --icon=video-display
+else
+    sed -i -E 's/^hdr = "off"/hdr = "on"/; s/^# ?(sdr_white = .*)$/\1/' "$CONFIG"
+    notify-send --app-name="HDR" "HDR 开启" --icon=video-display
+fi
+
+umbriel msg config-reload

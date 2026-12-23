@@ -10,6 +10,7 @@
 "Mod+N" = "spawn zed"
 "Mod+P" = "spawn kitty --class PrintTerminal -- ~/.local/share/print-script/print"
 "Mod+F1" = "spawn ~/.local/bin/sbz-toggle-headphone"
+"Mod+F2" = "spawn ~/.local/bin/toggle-hdr"
 "Mod+Space" = "spawn fuzzel"
 
 # noctalia setting
